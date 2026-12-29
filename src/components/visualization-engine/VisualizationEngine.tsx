@@ -29,11 +29,15 @@ export interface ExplanationsExtraProps {
   currentStepIndex: number | null;
 }
 
+export interface VisualizationEngineChildrenProps {
+  algorithmStarted: boolean;
+}
+
 interface VisualizationEngineProps {
   computeVisualizationSteps: (points: Point[], canvasDimensions: CanvasDimensions) => VisualizationStep[];
   explanationsTitle: string;
   mode: CanvasMode;
-  children?: React.ReactNode;
+  children?: React.ReactNode | ((props: VisualizationEngineChildrenProps) => React.ReactNode);
   showSpeedControl?: boolean;
   minAlgorithmSpeedInMs?: number;
   speedUpdateStep?: number;
@@ -340,7 +344,7 @@ export default function VisualizationEngine({
         <Explanations explanations={explanations} algorithm={explanationsTitle} />
       </div>
       <div className="panel-wrapper">
-        {children}
+        {typeof children === "function" ? children({ algorithmStarted }) : children}
         <Menu
           menuButton={
             <CustomButton

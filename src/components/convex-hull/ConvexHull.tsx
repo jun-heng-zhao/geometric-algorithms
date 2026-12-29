@@ -49,28 +49,31 @@ export default function ConvexHull() {
       explanationsTitle={selectedAlgorithm}
       mode={CanvasMode.points}
     >
-      <Menu
-        menuButton={
-          <Button
-            content={selectedAlgorithm}
-            dropdownBtn={true}
-            extraClass="algorithm-selector"
-            tooltip={t("algorithm")}
-            showTooltip={true}
-          />
-        }
-        transition
-      >
-        {Object.values(ConvexHullAlgorithms).map((algorithm) => (
-          <MenuItem
-            key={algorithm}
-            className={algorithm === selectedAlgorithm ? "active" : ""}
-            onClick={() => setSelectedAlgorithm(algorithm)}
-          >
-            {algorithm}
-          </MenuItem>
-        ))}
-      </Menu>
+      {({ algorithmStarted }) => (
+        <Menu
+          menuButton={
+            <Button
+              content={selectedAlgorithm}
+              dropdownBtn={true}
+              extraClass="algorithm-selector"
+              tooltip={!algorithmStarted ? t("algorithm") : t("runningAlgorithm")}
+              showTooltip={true}
+              disabled={algorithmStarted}
+            />
+          }
+          transition
+        >
+          {Object.values(ConvexHullAlgorithms).map((algorithm) => (
+            <MenuItem
+              key={algorithm}
+              className={algorithm === selectedAlgorithm ? "active" : ""}
+              onClick={() => setSelectedAlgorithm(algorithm)}
+            >
+              {algorithm}
+            </MenuItem>
+          ))}
+        </Menu>
+      )}
     </VisualizationEngine>
   );
 }
